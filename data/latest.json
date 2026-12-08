@@ -1,0 +1,360 @@
+{
+  "fetchedAt": "2026-12-08T01:35:37.426Z",
+  "source": "CoinGecko public API (api.coingecko.com/api/v3)",
+  "attribution": "Data provided by CoinGecko",
+  "sol": {
+    "price": 59.04,
+    "change24h": -2.761333611045591,
+    "volume24h": 4192055188.476895,
+    "marketCap": 35058585696.14616
+  },
+  "topByMarketCap": [
+    {
+      "id": "tether",
+      "symbol": "USDT",
+      "name": "Tether",
+      "price": 0.999363,
+      "change24h": 0.00396,
+      "marketCap": 171782753452,
+      "volume24h": 65376921190,
+      "marketCapRank": 3
+    },
+    {
+      "id": "usd-coin",
+      "symbol": "USDC",
+      "name": "USDC",
+      "price": 0.999699,
+      "change24h": 0.00217,
+      "marketCap": 69316310955,
+      "volume24h": 19843960551,
+      "marketCapRank": 4
+    },
+    {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "price": 59.04,
+      "change24h": -2.69781,
+      "marketCap": 35055434206,
+      "volume24h": 4190353458,
+      "marketCapRank": 7
+    },
+    {
+      "id": "usds",
+      "symbol": "USDS",
+      "name": "USDS",
+      "price": 0.999937,
+      "change24h": -0.00759,
+      "marketCap": 7222101254,
+      "volume24h": 649669857,
+      "marketCapRank": 14
+    },
+    {
+      "id": "chainlink",
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "price": 7.36,
+      "change24h": -2.25266,
+      "marketCap": 5644007259,
+      "volume24h": 216747723,
+      "marketCapRank": 17
+    },
+    {
+      "id": "wrapped-bitcoin",
+      "symbol": "WBTC",
+      "name": "Wrapped Bitcoin",
+      "price": 46940,
+      "change24h": 1.60655,
+      "marketCap": 5514246741,
+      "volume24h": 270483312,
+      "marketCapRank": null
+    },
+    {
+      "id": "coinbase-wrapped-btc",
+      "symbol": "CBBTC",
+      "name": "Coinbase Wrapped BTC",
+      "price": 46817,
+      "change24h": 1.46494,
+      "marketCap": 5000667970,
+      "volume24h": 506814489,
+      "marketCapRank": null
+    },
+    {
+      "id": "ethena-usde",
+      "symbol": "USDE",
+      "name": "Ethena USDe",
+      "price": 0.999172,
+      "change24h": -0.00997,
+      "marketCap": 4579163955,
+      "volume24h": 64650737,
+      "marketCapRank": 19
+    },
+    {
+      "id": "global-dollar",
+      "symbol": "USDG",
+      "name": "Global Dollar",
+      "price": 1,
+      "change24h": -0.00216,
+      "marketCap": 2497403676,
+      "volume24h": 391731552,
+      "marketCapRank": 28
+    },
+    {
+      "id": "ondo-us-dollar-yield",
+      "symbol": "USDY",
+      "name": "Ondo US Dollar Yield",
+      "price": 1.16,
+      "change24h": -0.05919,
+      "marketCap": 2364594112,
+      "volume24h": 4174046,
+      "marketCapRank": 31
+    },
+    {
+      "id": "paypal-usd",
+      "symbol": "PYUSD",
+      "name": "PayPal USD",
+      "price": 0.999922,
+      "change24h": -0.01211,
+      "marketCap": 2348473946,
+      "volume24h": 57239684,
+      "marketCapRank": 33
+    },
+    {
+      "id": "hashnote-usyc",
+      "symbol": "USYC",
+      "name": "Circle USYC",
+      "price": 1.15,
+      "change24h": -0.0003,
+      "marketCap": 2233589397,
+      "volume24h": 0,
+      "marketCapRank": 35
+    },
+    {
+      "id": "usd1-wlfi",
+      "symbol": "USD1",
+      "name": "USD1",
+      "price": 0.998768,
+      "change24h": -0.01069,
+      "marketCap": 2124969659,
+      "volume24h": 754056313,
+      "marketCapRank": 38
+    },
+    {
+      "id": "blackrock-usd-institutional-digital-liquidity-fund",
+      "symbol": "BUIDL",
+      "name": "BlackRock USD Institutional Digital Liquidity Fund",
+      "price": 1,
+      "change24h": 0,
+      "marketCap": 1810802547,
+      "volume24h": 0,
+      "marketCapRank": 40
+    },
+    {
+      "id": "pax-gold",
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "price": 3754.84,
+      "change24h": 0.41453,
+      "marketCap": 1678785540,
+      "volume24h": 176856208,
+      "marketCapRank": 44
+    }
+  ],
+  "gainers": [
+    {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
+      "price": 0.055678,
+      "change24h": 5.93769,
+      "marketCap": 440678058,
+      "volume24h": 475263199,
+      "marketCapRank": 98
+    },
+    {
+      "id": "apxusd",
+      "symbol": "APXUSD",
+      "name": "apxUSD",
+      "price": 0.897183,
+      "change24h": 3.32704,
+      "marketCap": 249981490,
+      "volume24h": 1703827,
+      "marketCapRank": 123
+    },
+    {
+      "id": "solv-btc",
+      "symbol": "SOLVBTC",
+      "name": "Solv Protocol BTC",
+      "price": 46779,
+      "change24h": 2.10116,
+      "marketCap": 274032212,
+      "volume24h": 47943,
+      "marketCapRank": null
+    },
+    {
+      "id": "render-token",
+      "symbol": "RENDER",
+      "name": "Render",
+      "price": 1.076,
+      "change24h": 1.8398,
+      "marketCap": 599534975,
+      "volume24h": 27319059,
+      "marketCapRank": 84
+    },
+    {
+      "id": "wrapped-bitcoin",
+      "symbol": "WBTC",
+      "name": "Wrapped Bitcoin",
+      "price": 46940,
+      "change24h": 1.60655,
+      "marketCap": 5514246741,
+      "volume24h": 270483312,
+      "marketCapRank": null
+    }
+  ],
+  "losers": [
+    {
+      "id": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "price": 0.200375,
+      "change24h": -4.41148,
+      "marketCap": 665121644,
+      "volume24h": 41204669,
+      "marketCapRank": 80
+    },
+    {
+      "id": "ethena",
+      "symbol": "ENA",
+      "name": "Ethena",
+      "price": 0.088408,
+      "change24h": -3.08432,
+      "marketCap": 1201768841,
+      "volume24h": 142792725,
+      "marketCapRank": 56
+    },
+    {
+      "id": "pyth-network",
+      "symbol": "PYTH",
+      "name": "Pyth Network",
+      "price": 0.04065432,
+      "change24h": -2.96134,
+      "marketCap": 320100595,
+      "volume24h": 15002443,
+      "marketCapRank": 112
+    },
+    {
+      "id": "binance-staked-sol",
+      "symbol": "BNSOL",
+      "name": "Binance Staked SOL",
+      "price": 67.28,
+      "change24h": -2.76416,
+      "marketCap": 522989064,
+      "volume24h": 1641635,
+      "marketCapRank": null
+    },
+    {
+      "id": "jito-staked-sol",
+      "symbol": "JITOSOL",
+      "name": "Jito Staked SOL",
+      "price": 77.53,
+      "change24h": -2.7636,
+      "marketCap": 591146168,
+      "volume24h": 12798178,
+      "marketCapRank": null
+    }
+  ],
+  "trending": [
+    {
+      "id": "official-trump",
+      "symbol": "TRUMP",
+      "name": "Official Trump",
+      "marketCapRank": 131,
+      "score": 0
+    },
+    {
+      "id": "pudgy-penguins",
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "marketCapRank": 138,
+      "score": 1
+    },
+    {
+      "id": "bitcoin",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "marketCapRank": 1,
+      "score": 2
+    },
+    {
+      "id": "quantus",
+      "symbol": "QTC",
+      "name": "Quantus",
+      "marketCapRank": 872,
+      "score": 3
+    },
+    {
+      "id": "near",
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "marketCapRank": 22,
+      "score": 4
+    },
+    {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "marketCapRank": 57,
+      "score": 5
+    },
+    {
+      "id": "monero",
+      "symbol": "XMR",
+      "name": "Monero",
+      "marketCapRank": 15,
+      "score": 6
+    }
+  ],
+  "newListings": [
+    {
+      "id": "suzy",
+      "symbol": "SUZY",
+      "name": "หมูชาซู"
+    },
+    {
+      "id": "mint-desk",
+      "symbol": "MINT",
+      "name": "Mint Desk"
+    },
+    {
+      "id": "singularity-foundation",
+      "symbol": "SFSI",
+      "name": "Singularity Foundation"
+    },
+    {
+      "id": "qubyt",
+      "symbol": "QBYT",
+      "name": "Qubyt"
+    },
+    {
+      "id": "bopzop",
+      "symbol": "BOPZOP",
+      "name": "bopzop"
+    },
+    {
+      "id": "blip",
+      "symbol": "BLIP",
+      "name": "Blip"
+    },
+    {
+      "id": "lumen-2",
+      "symbol": "LMN",
+      "name": "Lumen"
+    },
+    {
+      "id": "wellbian",
+      "symbol": "WLBN",
+      "name": "Wellbian"
+    }
+  ]
+}

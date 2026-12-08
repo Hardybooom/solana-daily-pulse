@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Daily Pulse — Solana market recap</title>
+<style>
+  :root { --bg:#0a0a14; --card:#14142a; --card2:#1b1b38; --text:#f2f2f8; --dim:#9a9ab5; --green:#2fd47a; --red:#ff5d6c; --accent:#9945ff; --teal:#14f195; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  h1 { font-size:30px; letter-spacing:-.5px; }
+  h1 span { color:var(--teal); }
+  .sub { color:var(--dim); font-size:14px; }
+  .hero { margin-top:22px; background:linear-gradient(135deg,#1b1b38,#241a4d); border:1px solid #2c2c55; border-radius:16px; padding:26px; display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  .hero .price { font-size:52px; font-weight:800; letter-spacing:-1px; }
+  .hero .chg { font-size:22px; font-weight:700; padding:6px 14px; border-radius:999px; }
+  .up { color:var(--green); background:rgba(47,212,122,.12); }
+  .down { color:var(--red); background:rgba(255,93,108,.12); }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin-top:14px; }
+  .stats b { display:block; font-size:19px; }
+  .stats span { color:var(--dim); font-size:13px; }
+  section { margin-top:30px; }
+  h2 { font-size:19px; margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; }
+  th, td { padding:11px 14px; text-align:left; font-size:15px; }
+  th { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.5px; background:var(--card2); }
+  tr + tr td { border-top:1px solid #23234a; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .pos { color:var(--green); font-weight:700; } .neg { color:var(--red); font-weight:700; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} .hero .price{font-size:40px;} }
+  .card { background:var(--card); border-radius:12px; padding:16px 18px; }
+  .card ul { list-style:none; }
+  .card li { display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #23234a; }
+  .card li:first-child { border-top:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { background:var(--card); border:1px solid #2c2c55; padding:8px 16px; border-radius:999px; font-weight:600; }
+  .chip small { color:var(--dim); font-weight:400; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 20px; font-size:15px; font-weight:700; cursor:pointer; }
+  button:hover { opacity:.9; }
+  footer { margin-top:36px; color:var(--dim); font-size:13px; }
+  footer a { color:var(--teal); }
+  #status { font-size:13px; color:var(--dim); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Solana <span>Daily Pulse</span></h1>
+      <div class="sub">Your 60-second Solana market recap — generated daily from CoinGecko data.</div>
+    </div>
+    <button id="refresh">↻ Refresh live</button>
+  </header>
+  <div id="status"></div>
+
+  <div class="hero" id="hero"></div>
+
+  <section>
+    <h2>Top Solana-ecosystem tokens by market cap</h2>
+    <table id="top"></table>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h2>🚀 Top gainers (24h)</h2><ul id="gainers"></ul></div>
+    <div class="card"><h2>📉 Top losers (24h)</h2><ul id="losers"></ul></div>
+  </section>
+
+  <section>
+    <h2>🔥 Trending now</h2>
+    <div class="chips" id="trending"></div>
+  </section>
+
+  <section>
+    <h2>🆕 New listings</h2>
+    <div class="chips" id="newlist"></div>
+  </section>
+
+  <footer>
+    Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.
+    This dashboard is a demo built for the CoinGecko × Superteam Long Tail hackathon (Analytics, Data &amp; Media track).
+    Not financial advice. <span id="fetched"></span>
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+const fmtUsd = (n, dp=2) => n==null ? 'n/a' : '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const fmtBig = (n) => { if(n==null) return 'n/a'; if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(1)+'M'; return fmtUsd(n,0); };
+const fmtPct = (n) => n==null ? 'n/a' : (n>=0?'+':'')+n.toFixed(1)+'%';
+const pctCls = (n) => n>=0 ? 'pos' : 'neg';
+const STABLE = new Set(['USDT','USDC','USDS','DAI','FDUSD','PYUSD','USD1']);
+
+function render(d){
+  const s = d.sol;
+  document.getElementById('hero').innerHTML =
+    '<div><div style="color:var(--dim);font-size:13px;letter-spacing:2px">SOLANA (SOL)</div>' +
+    '<div class="price">'+fmtUsd(s.price)+'</div>' +
+    '<div class="stats"><div><b>'+fmtPct(s.change24h)+'</b><span>24h change</span></div>' +
+    '<div><b>'+fmtBig(s.volume24h)+'</b><span>24h volume</span></div>' +
+    '<div><b>'+fmtBig(s.marketCap)+'</b><span>Market cap</span></div></div></div>' +
+    '<div style="margin-left:auto"><span class="chg '+(s.change24h>=0?'up':'down')+'">'+fmtPct(s.change24h)+' 24h</span></div>';
+  let rows = '<tr><th>#</th><th>Token</th><th class="num">Price</th><th class="num">24h</th><th class="num">Market cap</th></tr>';
+  d.topByMarketCap.slice(0, 10).forEach((c,i)=>{ rows += '<tr><td>'+(i+1)+'</td><td><b>'+c.symbol+'</b> <span style="color:var(--dim)">'+c.name+'</span></td><td class="num">'+fmtUsd(c.price, c.price<1?4:2)+'</td><td class="num '+pctCls(c.change24h)+'">'+fmtPct(c.change24h)+'</td><td class="num">'+fmtBig(c.marketCap)+'</td></tr>'; });
+  document.getElementById('top').innerHTML = rows;
+  const list = (arr, el) => { document.getElementById(el).innerHTML = arr.length ? arr.map(c=>'<li><span><b>'+c.symbol+'</b> <span style="color:var(--dim)">'+c.name+'</span></span><span class="'+pctCls(c.change24h)+'">'+fmtPct(c.change24h)+'</span></li>').join('') : '<li>No data</li>'; };
+  list(d.gainers, 'gainers'); list(d.losers, 'losers');
+  document.getElementById('trending').innerHTML = d.trending.length ? d.trending.map(t=>'<span class="chip">'+t.symbol+' <small>#'+t.marketCapRank+'</small></span>').join('') : '<span class="chip">No data</span>';
+  document.getElementById('newlist').innerHTML = d.newListings.length ? d.newListings.map(t=>'<span class="chip">'+t.symbol+' <small>'+t.name+'</small></span>').join('') : '<span class="chip">No new listings in this snapshot — needs the free CoinGecko Analyst key</span>';
+  document.getElementById('fetched').textContent = 'Snapshot: ' + new Date(d.fetchedAt).toUTCString();
+}
+render(DATA);
+
+document.getElementById('refresh').addEventListener('click', async () => {
+  const st = document.getElementById('status'); st.textContent = 'Fetching live data from CoinGecko…';
+  try {
+    const [p, m] = await Promise.all([
+      fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true').then(r=>r.json()),
+      fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=50&page=1&price_change_percentage=24h').then(r=>r.json())
+    ]);
+    const pick = c => ({id:c.id,symbol:c.symbol.toUpperCase(),name:c.name,price:c.current_price,change24h:c.price_change_percentage_24h,marketCap:c.market_cap,volume24h:c.total_volume,marketCapRank:c.market_cap_rank});
+    const sorted = [...m].sort((a,b)=>(b.price_change_percentage_24h??-1e9)-(a.price_change_percentage_24h??-1e9));
+    render({ fetchedAt:new Date().toISOString(), sol:{price:p.solana.usd,change24h:p.solana.usd_24h_change,volume24h:p.solana.usd_24h_vol,marketCap:p.solana.usd_market_cap},
+      topByMarketCap:m.slice(0,10).map(pick),
+      gainers:sorted.filter(c=>c.price_change_percentage_24h>0).slice(0,5).map(pick),
+      losers:sorted.filter(c=>c.price_change_percentage_24h<0).slice(-5).reverse().map(pick),
+      trending:DATA.trending, newListings:DATA.newListings });
+    st.textContent = 'Live data updated just now.';
+  } catch(e){ st.textContent = 'Live refresh failed (rate limit or network) — showing cached snapshot.'; }
+});
+</script>
+</body>
+</html>
