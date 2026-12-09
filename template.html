@@ -14,6 +14,25 @@
   h1 span { color:var(--teal); }
   .sub { color:var(--dim); font-size:14px; }
   .hero { margin-top:22px; background:linear-gradient(135deg,#1b1b38,#241a4d); border:1px solid #2c2c55; border-radius:16px; padding:26px; display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  .anim-stage { width:110px; height:140px; flex:0 0 auto; position:relative; overflow:hidden; margin-left:auto; }
+  .anim-stage svg { width:110px; height:140px; display:block; }
+  .anim-stage .anim-label { position:absolute; left:0; right:0; bottom:0; text-align:center; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+  .anim-up .anim-label { color:var(--green); }
+  .anim-down .anim-label { color:var(--red); }
+  .rocket { animation:rocketLaunch 2.8s ease-in infinite; }
+  @keyframes rocketLaunch { 0% { transform:translateY(46px); opacity:0; } 15% { opacity:1; } 70% { transform:translateY(-28px); opacity:1; } 100% { transform:translateY(-52px); opacity:0; } }
+  .rocket-flame { transform-origin:50px 118px; animation:flameFlick 0.28s ease-in-out infinite alternate; }
+  @keyframes flameFlick { from { transform:scaleY(0.75); } to { transform:scaleY(1.25); } }
+  .meteor { animation:meteorFall 2.6s ease-in infinite; }
+  @keyframes meteorFall { 0% { transform:translate(-34px,-56px); opacity:0; } 15% { opacity:1; } 75% { transform:translate(30px,44px); opacity:1; } 100% { transform:translate(44px,64px); opacity:0; } }
+  .meteor-flame { animation:flameFlick 0.32s ease-in-out infinite alternate; transform-origin:70px 30px; }
+  .mini-anim { display:inline-block; vertical-align:-3px; margin-right:6px; }
+  .mini-anim svg { display:block; }
+  .mini-rocket { animation:miniBob 1.6s ease-in-out infinite; }
+  @keyframes miniBob { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
+  .mini-meteor { animation:miniDrop 1.6s ease-in infinite; }
+  @keyframes miniDrop { 0% { transform:translateY(-3px); opacity:1; } 80% { transform:translateY(3px); opacity:1; } 100% { transform:translateY(4px); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .rocket,.meteor,.rocket-flame,.meteor-flame,.mini-rocket,.mini-meteor { animation:none; } }
   .hero .price { font-size:52px; font-weight:800; letter-spacing:-1px; }
   .hero .chg { font-size:22px; font-weight:700; padding:6px 14px; border-radius:999px; }
   .up { color:var(--green); background:rgba(47,212,122,.12); }
@@ -87,6 +106,10 @@
 
 <script>
 const DATA = __DATA__;
+const ROCKET_SVG = '<svg viewBox="0 0 100 140" aria-hidden="true"><g class="rocket"><path d="M50 6 C63 24 68 46 68 72 L68 92 L32 92 L32 72 C32 46 37 24 50 6 Z" fill="#eef0ff"/><path d="M50 6 C63 24 68 46 68 72 L68 92 L50 92 L50 6 Z" fill="#c9cdf5"/><circle cx="50" cy="58" r="11" fill="#14f195" stroke="#9945ff" stroke-width="3"/><path d="M32 78 L14 110 L32 98 Z" fill="#ff5d6c"/><path d="M68 78 L86 110 L68 98 Z" fill="#ff5d6c"/><path class="rocket-flame" d="M50 132 C40 116 44 102 50 92 C56 102 60 116 50 132 Z" fill="#ffb020"/><path d="M50 126 C45 116 47 106 50 100 C53 106 55 116 50 126 Z" fill="#ffe066"/></g><circle cx="50" cy="136" r="2.5" fill="#14f195" opacity="0.7"/><circle cx="38" cy="130" r="1.8" fill="#14f195" opacity="0.45"/><circle cx="62" cy="130" r="1.8" fill="#14f195" opacity="0.45"/></svg>';
+const METEOR_SVG = '<svg viewBox="0 0 140 140" aria-hidden="true"><g class="meteor"><ellipse cx="34" cy="106" rx="14" ry="5" fill="#ffb020" opacity="0.35" transform="rotate(-38 34 106)"/><ellipse cx="52" cy="88" rx="17" ry="6" fill="#ff7a1a" opacity="0.55" transform="rotate(-38 52 88)"/><ellipse cx="72" cy="68" rx="20" ry="7" fill="#ff5d2e" opacity="0.8" transform="rotate(-38 72 68)"/><circle class="meteor-flame" cx="98" cy="42" r="13" fill="#ffb020"/><circle cx="102" cy="38" r="7" fill="#ffe066"/><circle cx="106" cy="34" r="26" fill="#8a5a3b"/><circle cx="106" cy="34" r="26" fill="none" stroke="#ff7a1a" stroke-width="3"/><circle cx="96" cy="28" r="5" fill="#5d3a24"/><circle cx="114" cy="44" r="4" fill="#5d3a24"/><circle cx="100" cy="46" r="3" fill="#5d3a24"/></g></svg>';
+const MINI_ROCKET = '<span class="mini-anim mini-rocket"><svg width="14" height="18" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 6 C63 24 68 46 68 72 L68 92 L32 92 L32 72 C32 46 37 24 50 6 Z" fill="#eef0ff"/><circle cx="50" cy="58" r="11" fill="#14f195"/><path d="M50 132 C40 116 44 102 50 92 C56 102 60 116 50 132 Z" fill="#ffb020"/></svg></span>';
+const MINI_METEOR = '<span class="mini-anim mini-meteor"><svg width="16" height="16" viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="72" cy="68" rx="20" ry="7" fill="#ff5d2e" transform="rotate(-38 72 68)"/><circle cx="106" cy="34" r="26" fill="#8a5a3b" stroke="#ff7a1a" stroke-width="3"/></svg></span>';
 const fmtUsd = (n, dp=2) => n==null ? 'n/a' : '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const fmtBig = (n) => { if(n==null) return 'n/a'; if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(1)+'M'; return fmtUsd(n,0); };
 const fmtPct = (n) => n==null ? 'n/a' : (n>=0?'+':'')+n.toFixed(1)+'%';
@@ -95,18 +118,20 @@ const STABLE = new Set(['USDT','USDC','USDS','DAI','FDUSD','PYUSD','USD1']);
 
 function render(d){
   const s = d.sol;
+  const isUp = s.change24h >= 0;
   document.getElementById('hero').innerHTML =
     '<div><div style="color:var(--dim);font-size:13px;letter-spacing:2px">SOLANA (SOL)</div>' +
     '<div class="price">'+fmtUsd(s.price)+'</div>' +
     '<div class="stats"><div><b>'+fmtPct(s.change24h)+'</b><span>24h change</span></div>' +
     '<div><b>'+fmtBig(s.volume24h)+'</b><span>24h volume</span></div>' +
     '<div><b>'+fmtBig(s.marketCap)+'</b><span>Market cap</span></div></div></div>' +
-    '<div style="margin-left:auto"><span class="chg '+(s.change24h>=0?'up':'down')+'">'+fmtPct(s.change24h)+' 24h</span></div>';
+    '<div class="anim-stage '+(isUp?'anim-up':'anim-down')+'" role="img" aria-label="'+(isUp?'Solana price is up — rocket launching':'Solana price is down — meteor falling')+'">' + (isUp?ROCKET_SVG:METEOR_SVG) + '<div class="anim-label">'+(isUp?'To the moon':'Falling')+'</div></div>' +
+    '<div><span class="chg '+(isUp?'up':'down')+'">'+fmtPct(s.change24h)+' 24h</span></div>';
   let rows = '<tr><th>#</th><th>Token</th><th class="num">Price</th><th class="num">24h</th><th class="num">Market cap</th></tr>';
   d.topByMarketCap.slice(0, 10).forEach((c,i)=>{ rows += '<tr><td>'+(i+1)+'</td><td><b>'+c.symbol+'</b> <span style="color:var(--dim)">'+c.name+'</span></td><td class="num">'+fmtUsd(c.price, c.price<1?4:2)+'</td><td class="num '+pctCls(c.change24h)+'">'+fmtPct(c.change24h)+'</td><td class="num">'+fmtBig(c.marketCap)+'</td></tr>'; });
   document.getElementById('top').innerHTML = rows;
-  const list = (arr, el) => { document.getElementById(el).innerHTML = arr.length ? arr.map(c=>'<li><span><b>'+c.symbol+'</b> <span style="color:var(--dim)">'+c.name+'</span></span><span class="'+pctCls(c.change24h)+'">'+fmtPct(c.change24h)+'</span></li>').join('') : '<li>No data</li>'; };
-  list(d.gainers, 'gainers'); list(d.losers, 'losers');
+  const list = (arr, el, icon) => { document.getElementById(el).innerHTML = arr.length ? arr.map(c=>'<li><span>'+icon+'<b>'+c.symbol+'</b> <span style="color:var(--dim)">'+c.name+'</span></span><span class="'+pctCls(c.change24h)+'">'+fmtPct(c.change24h)+'</span></li>').join('') : '<li>No data</li>'; };
+  list(d.gainers, 'gainers', MINI_ROCKET); list(d.losers, 'losers', MINI_METEOR);
   document.getElementById('trending').innerHTML = d.trending.length ? d.trending.map(t=>'<span class="chip">'+t.symbol+' <small>#'+t.marketCapRank+'</small></span>').join('') : '<span class="chip">No data</span>';
   document.getElementById('newlist').innerHTML = d.newListings.length ? d.newListings.map(t=>'<span class="chip">'+t.symbol+' <small>'+t.name+'</small></span>').join('') : '<span class="chip">No new listings in this snapshot — needs the free CoinGecko Analyst key</span>';
   document.getElementById('fetched').textContent = 'Snapshot: ' + new Date(d.fetchedAt).toUTCString();
