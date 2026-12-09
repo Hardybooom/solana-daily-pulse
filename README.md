@@ -61,3 +61,13 @@ Requires Node 20+ and ffmpeg (for the music slice used in the video).
 Data provided by [CoinGecko](https://www.coingecko.com).
 Music: Diamond Eyes — "Stay" [NCS Release] (NoCopyrightSounds).
 Not financial advice.
+
+## Screenshots
+
+![Dashboard hero — SOL price with rocket/meteor price-change animation](screenshots/shot-1-dashboard-hero.png)
+
+![Top 10 tokens, gainers vs losers](screenshots/shot-2-dashboard-movers.png)
+
+![Trending tokens and new listings](screenshots/shot-3-dashboard-trending.png)
+
+![SOL hero with falling-meteor animation when the price is down](screenshots/shot-5-hero-meteor.png)
